@@ -1,0 +1,6 @@
+.env
+backups/*
+!backups/.gitkeep
+*.mp4
+*.mbz
+deliverables/

@@ -1,0 +1,145 @@
+[
+ {
+  "code": "M3-15_Engage_QuestionSet_MiniDiagnosis",
+  "title": "M3 Engage: mini-diagnosis Q1-Q3 (not graded)",
+  "type": "H5P.QuestionSet",
+  "phase": "Engage",
+  "source": "Question bank Q1-Q3 (set A); MPT Engage opening question",
+  "lo": "LO-1",
+  "gender": true,
+  "graded": false,
+  "size_kb": 2
+ },
+ {
+  "code": "M3-02_Explore_DialogCards",
+  "title": "M3 Explore: 8 key concepts (Dialog Cards)",
+  "type": "H5P.Dialogcards",
+  "phase": "Explore",
+  "source": "Slides 6, 8-10, 15; C6 eTextbook 1.2.1-1.2.4",
+  "lo": "LO-1, LO-2",
+  "gender": false,
+  "graded": false,
+  "size_kb": 2
+ },
+ {
+  "code": "M3-03_Explore_DragDrop_Levels",
+  "title": "M3 Explore: sort consular services into three levels of change",
+  "type": "H5P.DragQuestion",
+  "phase": "Explore",
+  "source": "Slide 6; questions Q4, Q14; eTextbook 1.2.1",
+  "lo": "LO-1",
+  "gender": false,
+  "graded": false,
+  "size_kb": 23
+ },
+ {
+  "code": "M3-04_Explore_ImageJuxtaposition_Portals",
+  "title": "M3 Explore: Estonia and Kosovo e-government portals",
+  "type": "H5P.ImageJuxtaposition",
+  "phase": "Explore",
+  "source": "MPT Explore phase; team's own dated screenshots; eTextbook 1.3 (e-Kosova)",
+  "lo": "LO-2",
+  "gender": false,
+  "graded": false,
+  "size_kb": 704
+ },
+ {
+  "code": "M3-05_Explain_CoursePresentation",
+  "title": "M3 Explain: interactive lecture (24 slides, 5 checks)",
+  "type": "H5P.CoursePresentation",
+  "phase": "Explain",
+  "source": "M3_..._Slides.pptx, all 24 slides; checks on slides 6, 9, 10, 15, 16",
+  "lo": "LO-1, LO-2, LO-3",
+  "gender": true,
+  "graded": false,
+  "size_kb": 1349
+ },
+ {
+  "code": "M3-07_Explain_SortParagraphs_Milestones",
+  "title": "M3 Explain: milestones of global digital governance",
+  "type": "H5P.SortParagraphs",
+  "phase": "Explain",
+  "source": "Slide 11; eTextbook 1.2.3",
+  "lo": "LO-1 (LO-Obj 2)",
+  "gender": false,
+  "graded": false,
+  "size_kb": 2
+ },
+ {
+  "code": "M3-08_Explain_DragDrop_ActorMap",
+  "title": "M3 Explain: actor map - multistakeholder or multilateral?",
+  "type": "H5P.DragQuestion",
+  "phase": "Explain",
+  "source": "Slide 10; eTextbook 1.2.3",
+  "lo": "LO-1 (LO-Obj 2)",
+  "gender": false,
+  "graded": false,
+  "size_kb": 19
+ },
+ {
+  "code": "M3-09_Explain_ImageHotspots_EGDI",
+  "title": "M3 Explain: the EGDI and its components (2024 data)",
+  "type": "H5P.ImageHotspots",
+  "phase": "Explain",
+  "source": "Slide 15; eTextbook table 1.3 (UN DESA 2024, Technical Appendix, Table 2.4)",
+  "lo": "LO-2",
+  "gender": true,
+  "graded": false,
+  "size_kb": 57
+ },
+ {
+  "code": "M3-10_Explain_FillBlanks_DigitalDecade",
+  "title": "M3 Explain: EU Digital Decade targets",
+  "type": "H5P.Blanks",
+  "phase": "Explain",
+  "source": "Slide 13; eTextbook table 1.2 (Decision (EU) 2022/2481)",
+  "lo": "LO-1 (LO-Obj 2)",
+  "gender": true,
+  "graded": false,
+  "size_kb": 2
+ },
+ {
+  "code": "M3-11_Explain_QuestionSet_Checkpoint",
+  "title": "M3 Explain: checkpoint quiz Q4-Q7 (practice)",
+  "type": "H5P.QuestionSet",
+  "phase": "Explain",
+  "source": "Question bank Q4-Q7 (set B)",
+  "lo": "LO-1, LO-2",
+  "gender": false,
+  "graded": false,
+  "size_kb": 3
+ },
+ {
+  "code": "M3-12_Explain_InteractiveBook_eTextbook",
+  "title": "M3 Explain: C6 eTextbook chapter, sections 1.2.1-1.4",
+  "type": "H5P.InteractiveBook",
+  "phase": "Explain",
+  "source": "M3_LectureText_eTextbook (sections 1.2.1-1.4)",
+  "lo": "LO-1, LO-2, LO-3",
+  "gender": true,
+  "graded": false,
+  "size_kb": 108
+ },
+ {
+  "code": "M3-13_Elaborate_BranchingScenario_DigitalByDefault",
+  "title": "M3 Elaborate: digital by default - who is left out?",
+  "type": "H5P.BranchingScenario",
+  "phase": "Elaborate",
+  "source": "Slides 9, 14, 16; Q12; eTextbook 1.2.4 and 1.3 (X-Road, Kosovo)",
+  "lo": "LO-3",
+  "gender": true,
+  "graded": false,
+  "size_kb": 3
+ },
+ {
+  "code": "M3-14_Explain_DragText_GenderDivide",
+  "title": "M3 Explain: the gender digital divide (access, skills, use)",
+  "type": "H5P.DragText",
+  "phase": "Explain",
+  "source": "Slide 16; question Q3; eTextbook 1.2.4 (ITU 2023)",
+  "lo": "LO-3 (LO-Obj 4)",
+  "gender": true,
+  "graded": false,
+  "size_kb": 2
+ }
+]

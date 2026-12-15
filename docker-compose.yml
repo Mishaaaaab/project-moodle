@@ -1,0 +1,153 @@
+# GDTD-501 Moodle platform: Moodle 5.3 LTS on nginx + PHP-FPM 8.3, PostgreSQL 17,
+# cron every minute, Caddy HTTPS proxy, Mailpit test SMTP, daily backup.
+# All secrets come from .env (copy .env.example -> .env). Nothing secret is committed.
+
+name: gdtd501
+
+services:
+  # PostgreSQL 17: data in the named volume "pgdata"
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # PHP-FPM 8.3 with the Moodle code (built from the official git branch)
+  php:
+    build:
+      context: ./docker/php
+      args:
+        MOODLE_BRANCH: ${MOODLE_BRANCH:-MOODLE_503_STABLE}
+    image: gdtd501/moodle-php:${MOODLE_BRANCH:-MOODLE_503_STABLE}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - moodlecode:/var/www/moodle
+      - moodledata:/var/moodledata
+      - ./docker/php/config.php:/var/www/moodle/config.php:ro
+      # course-building scripts and content (read-only)
+      - ./scripts:/opt/gdtd501/scripts:ro
+      - ./content:/opt/gdtd501/content:ro
+      # Caddy's local CA, trusted so Moodle can call its own https:// address
+      - caddy_data:/caddy-data:ro
+    entrypoint: ["/usr/local/bin/trust-caddy-ca"]
+    command: ["php-fpm"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Moodle cron: admin/cli/cron.php once a minute, as www-data
+  cron:
+    image: gdtd501/moodle-php:${MOODLE_BRANCH:-MOODLE_503_STABLE}
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - moodlecode:/var/www/moodle
+      - moodledata:/var/moodledata
+      - ./docker/php/config.php:/var/www/moodle/config.php:ro
+      - caddy_data:/caddy-data:ro
+    entrypoint: ["/usr/local/bin/trust-caddy-ca"]
+    command: ["--as-www-data", "/usr/local/bin/moodle-cron-loop"]
+    depends_on:
+      - php
+
+  # nginx: serves static files from public/ and passes PHP to php-fpm
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - moodlecode:/var/www/moodle:ro
+      - ./docker/nginx/moodle.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+
+  # Caddy: HTTPS reverse proxy with a locally-issued certificate (tls internal)
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      MOODLE_HOST: ${MOODLE_HOST:-localhost}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # inside Docker the site name points to Caddy, so Moodle can reach its own wwwroot
+        aliases:
+          - ${MOODLE_HOST:-gdtd501.localhost}
+    depends_on:
+      - nginx
+
+  # Mailpit: test SMTP server (port 1025 inside), web UI on http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"   # this computer only: the mails contain first passwords
+
+  # Temporary public link (Cloudflare quick tunnel), only with: sh scripts/public-link.sh start
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["public"]
+    restart: "no"
+    command: ["tunnel", "--no-autoupdate", "--url", "http://nginx:80"]
+    depends_on:
+      - nginx
+
+  # Backup: DB dump + moodledata archive once a day into ./backups
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - moodledata:/var/moodledata:ro
+      - ./backups:/backups
+      - ./scripts:/scripts:ro
+    entrypoint: ["sh", "/scripts/backup-loop.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Restore (run on demand): docker compose run --rm restore <timestamp>
+  restore:
+    image: postgres:17-alpine
+    profiles: ["tools"]
+    env_file: .env
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - moodledata:/var/moodledata
+      - ./backups:/backups
+      - ./scripts:/scripts:ro
+    entrypoint: ["sh", "/scripts/restore.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  moodledata:
+  moodlecode:
+  caddy_data:
+  caddy_config:

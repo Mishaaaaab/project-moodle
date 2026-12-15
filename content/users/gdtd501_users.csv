@@ -1,0 +1,14 @@
+username,firstname,lastname,email,auth,lang,course1,role1,group1
+m.manager,Mira,Manager,mira.manager@example.test,manual,en,GDTD-501,manager,
+t.berisha,Teuta,Berisha,teuta.berisha@example.test,manual,en,GDTD-501,editingteacher,
+t.ozols,Toms,Ozols,toms.ozols@example.test,manual,en,GDTD-501,editingteacher,
+s.ahmeti,Arta,Ahmeti,arta.ahmeti@example.test,manual,en,GDTD-501,student,Blended
+s.krasniqi,Blerim,Krasniqi,blerim.krasniqi@example.test,manual,en,GDTD-501,student,Blended
+s.kalnina,Liga,Kalnina,liga.kalnina@example.test,manual,en,GDTD-501,student,Blended
+s.novak,Petra,Novak,petra.novak@example.test,manual,en,GDTD-501,student,Blended
+s.hoxha,Dren,Hoxha,dren.hoxha@example.test,manual,en,GDTD-501,student,Blended
+s.berzina,Anna,Berzina,anna.berzina@example.test,manual,en,GDTD-501,student,MOOC
+s.gashi,Ilir,Gashi,ilir.gashi@example.test,manual,en,GDTD-501,student,MOOC
+s.morina,Vlora,Morina,vlora.morina@example.test,manual,en,GDTD-501,student,MOOC
+s.lindqvist,Erik,Lindqvist,erik.lindqvist@example.test,manual,en,GDTD-501,student,MOOC
+s.papadaki,Eleni,Papadaki,eleni.papadaki@example.test,manual,en,GDTD-501,student,MOOC

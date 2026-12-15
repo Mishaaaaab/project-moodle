@@ -1,0 +1,7 @@
+# HTTPS reverse proxy. "tls internal" issues a certificate from Caddy's local CA
+# (fine for a local test system; use a real domain + Let's Encrypt in production).
+{$MOODLE_HOST:gdtd501.localhost} {
+    tls internal
+    encode gzip
+    reverse_proxy nginx:80
+}
