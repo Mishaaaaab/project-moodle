@@ -1,5 +1,8 @@
 # GDTD-501 Moodle platform (Docker)
 
+**Live demo:** <https://material-revolutionary-provide-clicking.trycloudflare.com> (login required; temporary link,
+works while the host computer is on)
+
 Moodle **5.3 LTS** for the course *Gender and Digital Transformation in Diplomacy* (GDTD-501),
 AGILE project, Public University "Kadri Zeka". Module 3 *Digital Transformation and Global Governance*
 is built from the Module 3 package (authors: Prof. Dr. Dukagjin Leka, Dr. Sc. Berat Dermaku).
